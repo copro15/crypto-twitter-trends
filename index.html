@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Twitter Crypto Trends</title>
+  <style>
+    body{font-family:Arial;margin:20px;background:#f4f4f4}
+    .box{background:#fff;padding:20px;border-radius:8px;max-width:720px;margin:auto;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    pre{white-space:pre-wrap}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Trending Crypto Tickers (Real-Time)</h1>
+    <pre id="output">Loading...</pre>
+  </div>
+
+  <script>
+    async function loadData() {
+      try {
+        const res = await fetch("trends.php", { cache: "no-store" });
+        const data = await res.json();
+        document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        document.getElementById("output").textContent = "Error loading data: " + err.message;
+      }
+    }
+    loadData();
+  </script>
+</body>
+</html>
